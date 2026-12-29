@@ -926,12 +926,16 @@
         </div>
       </div>
 
-      <form class="form-panel reveal d1" id="contact-form">
+      <form class="form-panel reveal d1" id="contact-form" action="https://formsubmit.co/mpiyush243@gmail.com" method="POST">
         <h3>Start the conversation</h3>
-        <p>Three quick fields and your email app opens with everything filled in.</p>
+        <p>Tell me about your business and I will reply within one business day.</p>
         <div class="field">
           <label for="f-name">Your name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sara Ahmed" />
+          <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="e.g. Sara Ahmed" />
+        </div>
+        <div class="field">
+          <label for="f-email">Your email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" placeholder="e.g. sara@yourclinic.com" required />
         </div>
         <div class="field">
           <label for="f-business">Your business</label>
@@ -939,13 +943,16 @@
         </div>
         <div class="field">
           <label for="f-need">What would you like the assistant to do?</label>
-          <textarea id="f-need" name="need" placeholder="e.g. Reply to WhatsApp enquiries after hours, answer price questions and book appointments into our calendar."></textarea>
+          <textarea id="f-need" name="message" required placeholder="e.g. Reply to WhatsApp enquiries after hours, answer price questions and book appointments into our calendar."></textarea>
         </div>
         <button class="btn btn-primary" type="submit">
-          Compose email
+          Send enquiry
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
         </button>
-        <p class="form-note">Opens your email app — nothing is sent from this page.</p>
+        <p class="form-note" id="form-status" role="status">No spam, no obligation. Prefer email? <a href="mailto:mpiyush243@gmail.com?subject=AI%20assistant%20for%20my%20business">mpiyush243@gmail.com</a></p>
+        <input type="hidden" name="_subject" value="New Agentivo enquiry" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
       </form>
     </div>
   </section>
@@ -1155,25 +1162,44 @@
     }
   });
 
-  /* ---------- Contact form -> mailto ---------- */
-  document.getElementById("contact-form").addEventListener("submit", function(ev){
+  /* ---------- Enquiry form -> FormSubmit (delivers to inbox) ---------- */
+  var contactForm = document.getElementById("contact-form");
+  var formStatus = document.getElementById("form-status");
+  contactForm.addEventListener("submit", function(ev){
     ev.preventDefault();
-    var name = document.getElementById("f-name").value.trim();
-    var business = document.getElementById("f-business").value.trim();
-    var need = document.getElementById("f-need").value.trim();
-    var subject = "AI assistant for my business" + (business ? " — " + business : "");
-    var lines = ["Hi Piyush,", ""];
-    if (need) lines.push(need, "");
-    else lines.push("I'd like to discuss an AI assistant for my business.", "");
-    if (business) lines.push("Business: " + business);
-    if (name) lines.push("Name: " + name);
-    lines.push("", "Thanks!");
-    var link = document.createElement("a");
-    link.href = "mailto:mpiyush243@gmail.com?subject=" +
-      encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    var btn = contactForm.querySelector('button[type="submit"]');
+    var originalBtn = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+    formStatus.textContent = "Sending your enquiry...";
+    var data = {
+      name: document.getElementById("f-name").value.trim(),
+      email: document.getElementById("f-email").value.trim(),
+      business: document.getElementById("f-business").value.trim(),
+      message: document.getElementById("f-need").value.trim(),
+      _subject: "New Agentivo enquiry",
+      _template: "table",
+      _replyto: document.getElementById("f-email").value.trim()
+    };
+    fetch("https://formsubmit.co/ajax/mpiyush243@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function(res){ return res.json(); }).then(function(out){
+      if (String(out.success) === "true") {
+        contactForm.reset();
+        formStatus.textContent = "Thank you — your enquiry is in. I will reply within one business day.";
+        btn.textContent = "Enquiry sent";
+      } else {
+        formStatus.innerHTML = 'Something went wrong. Please email <a href="mailto:mpiyush243@gmail.com">mpiyush243@gmail.com</a> directly.';
+        btn.disabled = false;
+        btn.innerHTML = originalBtn;
+      }
+    }).catch(function(){
+      formStatus.innerHTML = 'Something went wrong. Please email <a href="mailto:mpiyush243@gmail.com">mpiyush243@gmail.com</a> directly.';
+      btn.disabled = false;
+      btn.innerHTML = originalBtn;
+    });
   });
 })();
 </script>
