@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Try the Agentivo AI assistant demo for PPF and ceramic car detailing studios — instant replies, qualification, price ranges and inspection booking, with a live lead summary for the studio owner." />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="favicon.svg" />
+<meta name="theme-color" content="#0a0c0a" />
+<title>Live Demo — AI Assistant for Detailing Studios · Agentivo</title>
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0c0a; --bg-2:#0e110e; --panel:#121512; --panel-2:#161a16;
+    --line:rgba(242,244,238,.10); --line-strong:rgba(242,244,238,.18);
+    --text:#f2f4ee; --muted:#a9b1a4; --faint:#7e8779;
+    --accent:#bff747; --accent-dim:rgba(191,247,71,.12); --accent-ink:#1a2603;
+    --radius:20px; --max:1180px; --nav-h:68px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Satoshi",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px);overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  a{color:inherit}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  h1,h2,h3{font-family:"Clash Display","Satoshi",sans-serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* Nav (matches index.html) */
+  .nav{position:sticky;top:0;z-index:50;height:var(--nav-h);
+    background:rgba(10,12,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--max);margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;gap:28px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+  .brand-mark{width:38px;height:38px;border-radius:11px;background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-family:"Clash Display",sans-serif;font-weight:700;font-size:15px;letter-spacing:.02em;flex:none}
+  .brand-name{font-weight:700;font-size:16px;line-height:1.15}
+  .brand-role{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
+  .nav-links{display:flex;gap:4px;margin-left:auto}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:15px;font-weight:500;
+    padding:10px 13px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+    transition:color .2s,background .2s}
+  .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+  .nav-links a.active{color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid transparent;
+    font-weight:700;font-size:15.5px;text-decoration:none;line-height:1.2;text-align:center;
+    transition:transform .18s,background .2s,border-color .2s,color .2s}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:#cfff70}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-nav{min-height:42px;padding:9px 18px;font-size:14.5px;margin-left:8px;flex:none}
+
+  /* Intro */
+  .intro{position:relative;padding:56px 0 40px;overflow:hidden}
+  .intro::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(720px 420px at 85% -10%,rgba(191,247,71,.09),transparent 65%)}
+  .intro .wrap{position:relative}
+  .kicker{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:800;
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+  .intro h1{font-size:clamp(2rem,4.6vw,3.2rem);max-width:20ch}
+  .intro h1 .accent{color:var(--accent)}
+  .intro-sub{margin-top:16px;color:var(--muted);max-width:62ch;font-size:1.05rem}
+  .intro-sub strong{color:var(--text)}
+  .demo-label{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 14px;
+    border:1px solid rgba(191,247,71,.4);border-radius:999px;background:var(--accent-dim);
+    color:var(--accent);font-size:13.5px;font-weight:700}
+
+  /* Layout */
+  .stage{padding:8px 0 72px}
+  .stage-grid{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:40px;align-items:start}
+  .col-label{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 14px}
+
+  /* Phone chat */
+  .phone{background:var(--panel);border:1px solid var(--line-strong);border-radius:28px;overflow:hidden;
+    box-shadow:0 32px 70px rgba(0,0,0,.5);display:flex;flex-direction:column}
+  .phone-head{display:flex;align-items:center;gap:12px;padding:16px 20px;
+    border-bottom:1px solid var(--line);background:var(--panel-2)}
+  .phone-avatar{width:42px;height:42px;border-radius:50%;background:var(--accent-dim);
+    border:1px solid rgba(191,247,71,.4);color:var(--accent);display:grid;place-items:center;
+    font-family:"Clash Display",sans-serif;font-weight:700;font-size:14px;flex:none}
+  .phone-title{font-weight:700;font-size:15.5px;line-height:1.25}
+  .phone-status{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .phone-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .demo-badge{margin-left:auto;flex:none;font-size:11.5px;font-weight:800;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--accent);border:1px solid rgba(191,247,71,.4);
+    border-radius:999px;padding:5px 10px}
+  .chat{padding:20px 18px 10px;display:flex;flex-direction:column;gap:12px;
+    height:520px;max-height:68vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .msg{max-width:86%;padding:12px 15px;border-radius:18px;font-size:15px;line-height:1.5;
+    animation:msg-in .35s ease both;overflow-wrap:anywhere}
+  .msg-in{align-self:flex-start;background:#22271f;border-bottom-left-radius:6px;color:var(--text)}
+  .msg-out{align-self:flex-end;background:var(--accent);color:var(--accent-ink);
+    border-bottom-right-radius:6px;font-weight:500}
+  .msg strong{font-weight:800}
+  .msg ul{margin:8px 0 2px;padding-left:18px}
+  .msg li{margin:3px 0}
+  @keyframes msg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .chat-event{align-self:center;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+    color:var(--accent);background:var(--accent-dim);border:1px solid rgba(191,247,71,.35);
+    padding:8px 14px;border-radius:999px;animation:msg-in .35s ease both;text-align:center;max-width:100%}
+  .typing{align-self:flex-start;background:#22271f;border-radius:18px;border-bottom-left-radius:6px;
+    padding:14px 16px;display:flex;gap:5px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+  @media (prefers-reduced-motion:reduce){
+    .msg,.chat-event{animation:none}.typing i{animation:none}html{scroll-behavior:auto}
+  }
+
+  /* Summary card inside chat */
+  .summary-card{align-self:stretch;background:var(--panel-2);border:1px solid rgba(191,247,71,.35);
+    border-radius:16px;padding:16px 18px;animation:msg-in .35s ease both}
+  .summary-card h3{font-size:15px;margin-bottom:10px;color:var(--accent)}
+  .summary-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:14.5px}
+  .summary-card dt{color:var(--faint);font-weight:600}
+  .summary-card dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+  .summary-card .note{margin-top:10px;font-size:13px;color:var(--muted)}
+
+  /* Contact form inside chat */
+  .contact-form{align-self:stretch;background:var(--panel-2);border:1px solid var(--line-strong);
+    border-radius:16px;padding:16px 18px;animation:msg-in .35s ease both}
+  .contact-form label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin:0 0 6px}
+  .contact-form input{width:100%;min-height:46px;padding:11px 14px;border-radius:12px;
+    border:1px solid var(--line-strong);background:rgba(255,255,255,.03);color:var(--text);margin-bottom:14px}
+  .contact-form input::placeholder{color:var(--faint)}
+  .contact-form .form-error{display:none;color:#ff9d8a;font-size:13.5px;font-weight:600;margin:-6px 0 12px}
+  .contact-form .form-error.show{display:block}
+  .contact-form button{width:100%}
+  .contact-form .note{margin-top:10px;font-size:12.5px;color:var(--faint);text-align:center}
+
+  /* Chips + input */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px 4px}
+  .chips:empty{padding:0}
+  .chip{min-height:42px;padding:9px 15px;border-radius:999px;border:1px solid rgba(191,247,71,.45);
+    background:transparent;color:var(--accent);font-weight:700;font-size:14px;line-height:1.25;
+    transition:background .18s,color .18s,transform .18s;text-align:left}
+  .chip:hover{background:var(--accent);color:var(--accent-ink)}
+  .chip:active{transform:scale(.97)}
+  .chip.chip-quiet{border-color:var(--line-strong);color:var(--muted)}
+  .chip.chip-quiet:hover{background:rgba(255,255,255,.06);color:var(--text)}
+  .phone-foot{padding:12px 18px 18px}
+  .composer{display:flex;align-items:center;gap:10px}
+  .composer input{flex:1;min-width:0;min-height:48px;padding:12px 16px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--text);font-size:15px}
+  .composer input::placeholder{color:var(--faint)}
+  .send-btn{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);
+    color:var(--accent-ink);display:grid;place-items:center;transition:background .18s,transform .18s}
+  .send-btn:hover{background:#cfff70}
+  .send-btn:active{transform:scale(.95)}
+  .chat-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+  .restart-btn{background:none;border:0;color:var(--muted);font-weight:700;font-size:14px;
+    padding:8px 4px;min-height:40px;display:inline-flex;align-items:center;gap:7px}
+  .restart-btn:hover{color:var(--accent)}
+  .demo-note{color:var(--faint);font-size:13px;text-align:right}
+
+  /* Owner panel */
+  .owner-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .owner-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .owner-head h2{font-size:1.35rem}
+  .owner-status{margin-left:auto;flex:none;font-size:12px;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--accent);border:1px solid rgba(191,247,71,.4);
+    background:var(--accent-dim);border-radius:999px;padding:6px 11px}
+  .owner-sub{color:var(--muted);font-size:15px;margin-bottom:20px}
+  .lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .lead-field{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:rgba(255,255,255,.02);
+    transition:border-color .3s,background .3s}
+  .lead-field.filled{border-color:rgba(191,247,71,.4);background:var(--accent-dim)}
+  .lead-field .k{display:block;font-size:11.5px;font-weight:800;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+  .lead-field .v{display:block;font-weight:700;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+  .lead-field .v.empty{color:var(--faint);font-weight:500}
+  .owner-notify{display:none;margin-top:18px;border:1px solid rgba(191,247,71,.45);
+    background:var(--accent-dim);border-radius:14px;padding:16px 18px}
+  .owner-notify.show{display:block;animation:msg-in .35s ease both}
+  .owner-notify strong{color:var(--accent)}
+  .owner-notify p{font-size:15px;margin-top:4px}
+  .owner-points{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+  .owner-points li{display:flex;gap:11px;color:var(--muted);font-size:15px;line-height:1.5}
+  .owner-points svg{color:var(--accent);flex:none;margin-top:3px}
+  .owner-points strong{color:var(--text)}
+
+  /* CTA */
+  .cta{border-top:1px solid var(--line);background:var(--bg-2);padding:72px 0}
+  .cta-inner{text-align:center;max-width:720px;margin:0 auto}
+  .cta h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+  .cta h2 .accent{color:var(--accent)}
+  .cta p{margin:16px auto 30px;color:var(--muted);max-width:56ch}
+  .cta-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--faint);font-size:14px}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:space-between}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+
+  @media (max-width:960px){
+    .stage-grid{grid-template-columns:1fr;gap:36px}
+    .phone{max-width:560px}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none}
+    .wrap{padding:0 18px}
+    .nav-inner{padding:0 18px}
+    .intro{padding:40px 0 30px}
+    .chat{height:480px;padding:16px 14px 8px}
+    .chips{padding:10px 14px 4px}
+    .phone-foot{padding:12px 14px 16px}
+    .owner-panel{padding:20px}
+    .lead-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .msg{max-width:90%}
+    .demo-note{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Agentivo — back to homepage">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-name">Agentivo<span class="brand-role">AI assistants that reply, qualify &amp; book</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#process">Process</a>
+      <a href="demo.html" class="active" aria-current="page">Live demo</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary btn-nav" href="mailto:robincodes08@gmail.com?subject=Free%20demo%20on%20my%20studio%27s%20packages">Book a call</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <span class="kicker">Live demo · Detailing studios</span>
+      <h1>Try it like a customer. <span class="accent">Watch the lead land.</span></h1>
+      <p class="intro-sub">This is the assistant your studio could have answering WhatsApp and website enquiries at 10pm — while you&rsquo;re mid-install. Chat with it on the left; on the right is <strong>exactly what you, the owner, would see</strong>: a qualified lead, not a pile of unread DMs.</p>
+      <span class="demo-label">Demo — sample studio packages &amp; price ranges. Your version uses your real packages.</span>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div class="wrap stage-grid">
+
+      <div>
+        <p class="col-label">Customer view — WhatsApp / website chat</p>
+        <div class="phone">
+          <div class="phone-head">
+            <span class="phone-avatar" aria-hidden="true">AI</span>
+            <div>
+              <div class="phone-title">Sample Studio — Dubai</div>
+              <div class="phone-status">Online · replies in seconds</div>
+            </div>
+            <span class="demo-badge">Demo</span>
+          </div>
+          <div class="chat" id="chat" aria-live="polite" aria-label="Demo conversation"></div>
+          <div class="chips" id="chips" aria-label="Quick replies"></div>
+          <div class="phone-foot">
+            <form class="composer" id="composer">
+              <label class="sr-only" for="composer-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Type a message</label>
+              <input id="composer-input" type="text" placeholder="Type a message… try &quot;price&quot; or &quot;warranty&quot;" autocomplete="off" />
+              <button class="send-btn" type="submit" aria-label="Send message">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+        <div class="chat-tools">
+          <button class="restart-btn" type="button" id="restart">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Restart demo
+          </button>
+          <p class="demo-note">Scripted demo — the real assistant is built on your packages, prices and policies.</p>
+        </div>
+      </div>
+
+      <div>
+        <p class="col-label">What the studio owner sees</p>
+        <div class="owner-panel">
+          <div class="owner-head">
+            <h2>New lead summary</h2>
+            <span class="owner-status" id="lead-status">Waiting…</span>
+          </div>
+          <p class="owner-sub">Every enquiry arrives like this — qualified, with the details you need to quote and close. No chasing, no &ldquo;price?&rdquo; threads going cold overnight.</p>
+          <div class="lead-grid">
+            <div class="lead-field" id="f-vehicle"><span class="k">Vehicle</span><span class="v empty">—</span></div>
+            <div class="lead-field" id="f-service"><span class="k">Service</span><span class="v empty">—</span></div>
+            <div class="lead-field" id="f-condition"><span class="k">Car &amp; paint</span><span class="v empty">—</span></div>
+            <div class="lead-field" id="f-timeline"><span class="k">Timeline</span><span class="v empty">—</span></div>
+            <div class="lead-field" id="f-budget"><span class="k">Range quoted</span><span class="v empty">—</span></div>
+            <div class="lead-field" id="f-inspection"><span class="k">Inspection</span><span class="v empty">—</span></div>
+            <div class="lead-field" id="f-name"><span class="k">Name</span><span class="v empty">—</span></div>
+            <div class="lead-field" id="f-contact"><span class="k">WhatsApp</span><span class="v empty">—</span></div>
+          </div>
+          <div class="owner-notify" id="owner-notify" role="status"></div>
+          <ul class="owner-points">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Replies in seconds, 24/7</strong> — evenings, Sundays and mid-install, when enquiries usually go cold.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Price ranges, never binding quotes</strong> — final price always confirmed by you after inspection.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Human handoff anytime</strong> — the customer can ask for your team, and you get the full summary.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>You see every conversation</strong> — nothing is promised in your name without your rules.</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <h2>Want this demo built on <span class="accent">your studio&rsquo;s packages?</span></h2>
+      <p>Free. Send me your package list (or just your website/Instagram) and I&rsquo;ll build a working demo with your services, price ranges and booking flow — so you can test it exactly as a customer would, before paying anything. If it&rsquo;s a fit, a fixed-scope pilot starts from $499 and launches in 7–10 days.</p>
+      <div class="cta-btns">
+        <a class="btn btn-primary" href="mailto:robincodes08@gmail.com?subject=Free%20demo%20on%20my%20studio%27s%20packages&amp;body=Hi%20Piyush%2C%0A%0AI%20run%20a%20detailing%20studio%20and%20I%27d%20like%20the%20free%20demo%20built%20on%20our%20packages.%0A%0AStudio%3A%20%0AWebsite%2FInstagram%3A%20%0A">Get my free demo</a>
+        <a class="btn btn-ghost" href="index.html">See the portfolio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Agentivo — AI assistants that reply, qualify &amp; book.</span>
+    <span><a href="index.html">Home</a> · <a href="mailto:robincodes08@gmail.com">robincodes08@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Sample data (fictional studio, sample ranges) ---------- */
+  var SERVICES = {
+    full:    { label:"Full-body PPF",   range:"AED 8,999–13,299", turnaround:"3–5 days",  warranty:"10-year film warranty (sample)",
+               blurb:"Full-body paint protection film — every painted panel covered against stone chips, scratches and road rash." },
+    front:   { label:"Front PPF",       range:"AED 4,699–6,999",  turnaround:"1–2 days",  warranty:"10-year film warranty (sample)",
+               blurb:"Front-end PPF — bumper, bonnet, fenders and mirrors, where stone chips actually hit." },
+    ceramic: { label:"Ceramic coating", range:"AED 1,999–3,499",  turnaround:"2–3 days",  warranty:"5-year coating warranty (sample)",
+               blurb:"Ceramic coating with paint correction first — deep gloss, easier washing, strong water beading." },
+    tint:    { label:"Window tint",     range:"AED 899–1,799",    turnaround:"same day",  warranty:"5-year tint warranty (sample)",
+               blurb:"Ceramic window tint — heat rejection and privacy, in your choice of shade." }
+  };
+
+  var chatEl   = document.getElementById("chat");
+  var chipsEl  = document.getElementById("chips");
+  var formEl   = document.getElementById("composer");
+  var inputEl  = document.getElementById("composer-input");
+  var statusEl = document.getElementById("lead-status");
+  var notifyEl = document.getElementById("owner-notify");
+
+  var lead, step, busy, timers = [];
+
+  function resetState(){
+    lead = { vehicle:"", service:"", serviceKey:"", age:"", paint:"", timeline:"",
+             budget:"", day:"", time:"", name:"", contact:"" };
+    step = "vehicle"; busy = false; timers = [];
+  }
+
+  /* ---------- Rendering helpers ---------- */
+  function scrollChat(){ chatEl.scrollTop = chatEl.scrollHeight; }
+
+  function addMsg(html, who){
+    var d = document.createElement("div");
+    d.className = "msg " + (who === "out" ? "msg-out" : "msg-in");
+    d.innerHTML = html;
+    chatEl.appendChild(d); scrollChat();
+    return d;
+  }
+  function addEvent(text){
+    var d = document.createElement("div");
+    d.className = "chat-event"; d.textContent = text;
+    chatEl.appendChild(d); scrollChat();
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+
+  /* Assistant speaks with a typing indicator; queue of messages, then chips. */
+  function say(messages, chips){
+    if (!Array.isArray(messages)) messages = [messages];
+    busy = true; setChips([]);
+    var i = 0;
+    (function next(){
+      if (i >= messages.length){
+        busy = false;
+        if (chips) setChips(chips);
+        return;
+      }
+      var t = document.createElement("div");
+      t.className = "typing"; t.setAttribute("aria-hidden","true");
+      t.innerHTML = "<i></i><i></i><i></i>";
+      chatEl.appendChild(t); scrollChat();
+      var text = messages[i++];
+      later(function(){
+        t.remove();
+        addMsg(text, "in");
+        later(next, 260);
+      }, 650 + Math.min(text.length * 4, 650));
+    })();
+  }
+
+  function setChips(chips){
+    chipsEl.innerHTML = "";
+    (chips || []).forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (c.quiet ? " chip-quiet" : "");
+      b.textContent = c.label;
+      b.addEventListener("click", function(){
+        if (busy) return;
+        addMsg(esc(c.label), "out");
+        c.action();
+      });
+      chipsEl.appendChild(b);
+    });
+    scrollChat();
+  }
+
+  /* ---------- Owner panel ---------- */
+  function setField(id, value){
+    var box = document.getElementById(id);
+    var v = box.querySelector(".v");
+    if (value){ v.textContent = value; v.classList.remove("empty"); box.classList.add("filled"); }
+    else { v.textContent = "—"; v.classList.add("empty"); box.classList.remove("filled"); }
+  }
+  function renderLead(){
+    setField("f-vehicle", lead.vehicle);
+    setField("f-service", lead.service);
+    setField("f-condition", [lead.age, lead.paint].filter(Boolean).join(" · "));
+    setField("f-timeline", lead.timeline);
+    setField("f-budget", lead.budget);
+    setField("f-inspection", [lead.day, lead.time].filter(Boolean).join(" · "));
+    setField("f-name", lead.name);
+    setField("f-contact", lead.contact);
+  }
+  function setStatus(text){ statusEl.textContent = text; }
+  function notify(html){
+    notifyEl.innerHTML = html;
+    notifyEl.classList.add("show");
+  }
+
+  function summaryRows(){
+    var rows = [
+      ["Vehicle", lead.vehicle], ["Service", lead.service],
+      ["Car & paint", [lead.age, lead.paint].filter(Boolean).join(" · ")],
+      ["Timeline", lead.timeline], ["Range quoted", lead.budget],
+      ["Inspection", [lead.day, lead.time].filter(Boolean).join(" · ")],
+      ["Name", lead.name], ["WhatsApp", lead.contact]
+    ].filter(function(r){ return r[1]; });
+    return rows.map(function(r){
+      return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>";
+    }).join("");
+  }
+  function addSummaryCard(title, note){
+    var d = document.createElement("div");
+    d.className = "summary-card";
+    d.innerHTML = "<h3>" + esc(title) + "</h3><dl>" + summaryRows() + "</dl>" +
+      (note ? '<p class="note">' + esc(note) + "</p>" : "");
+    chatEl.appendChild(d); scrollChat();
+  }
+
+  var HANDOFF = { label:"Talk to the team", quiet:true, action:function(){ handoff(); } };
+  function withHandoff(chips){ return chips.concat([HANDOFF]); }
+
+  /* ---------- Flow ---------- */
+  function start(){
+    timers.forEach(clearTimeout);
+    resetState();
+    chatEl.innerHTML = ""; chipsEl.innerHTML = "";
+    notifyEl.classList.remove("show"); notifyEl.innerHTML = "";
+    renderLead(); setStatus("New enquiry");
+    say([
+      "Hi! I&rsquo;m the <strong>AI assistant</strong> for Sample Studio — I can help with PPF, ceramic coating and tint prices, and book you a free inspection. (Demo with sample packages.)",
+      "First — what car are we protecting?"
+    ], withHandoff([
+      { label:"Tesla Model Y",  action:function(){ chooseVehicle("Tesla Model Y"); } },
+      { label:"Nissan Patrol",  action:function(){ chooseVehicle("Nissan Patrol"); } },
+      { label:"Porsche 911",    action:function(){ chooseVehicle("Porsche 911"); } },
+      { label:"Another car",    action:function(){
+          say("No problem — type the make, model and year below, e.g. <strong>2024 Range Rover Sport</strong>.");
+        } }
+    ]));
+  }
+
+  function chooseVehicle(v){
+    lead.vehicle = v; renderLead(); step = "service";
+    say([
+      "Great choice — the <strong>" + esc(v) + "</strong> is exactly the kind of car owners protect early.",
+      "What are you looking at?"
+    ], withHandoff([
+      { label:"Full-body PPF",    action:function(){ chooseService("full"); } },
+      { label:"Front PPF",        action:function(){ chooseService("front"); } },
+      { label:"Ceramic coating",  action:function(){ chooseService("ceramic"); } },
+      { label:"Window tint",      action:function(){ chooseService("tint"); } },
+      { label:"Not sure — advise me", action:adviseService }
+    ]));
+  }
+
+  function adviseService(){
+    step = "advise";
+    say("Happy to. What matters most to you?", withHandoff([
+      { label:"Stop stone chips & scratches", action:function(){ chooseService("full", true); } },
+      { label:"Gloss + easy washing",         action:function(){ chooseService("ceramic", true); } },
+      { label:"Heat & privacy",               action:function(){ chooseService("tint", true); } },
+      { label:"Protect the front only",       action:function(){ chooseService("front", true); } }
+    ]));
+  }
+
+  function chooseService(key, advised){
+    var s = SERVICES[key];
+    lead.serviceKey = key; lead.service = s.label; renderLead(); step = "age";
+    var intro = advised
+      ? "Then I&rsquo;d point you to <strong>" + s.label + "</strong>. " + s.blurb
+      : "<strong>" + s.label + "</strong> — " + s.blurb;
+    say([intro, "Is the " + esc(lead.vehicle || "car") + " brand new, or have you had it a while?"],
+      withHandoff([
+        { label:"Brand new / just delivered", action:function(){ chooseAge("Brand new"); } },
+        { label:"Under a year old",           action:function(){ chooseAge("Under 1 year"); } },
+        { label:"1–3 years",                  action:function(){ chooseAge("1–3 years"); } },
+        { label:"3+ years",                   action:function(){ chooseAge("3+ years"); } }
+      ]));
+  }
+
+  function chooseAge(age){
+    lead.age = age; renderLead(); step = "paint";
+    var msg = (age === "Brand new")
+      ? "Perfect timing — protecting fresh paint is the easiest win. Any marks or swirls on it yet?"
+      : "Got it. How&rsquo;s the paint looking — any swirls, scratches or chips you&rsquo;ve noticed?";
+    say(msg, withHandoff([
+      { label:"Paint looks clean",      action:function(){ choosePaint("Paint clean"); } },
+      { label:"Light swirls",           action:function(){ choosePaint("Light swirls"); } },
+      { label:"Scratches / stone chips",action:function(){ choosePaint("Scratches/chips"); } },
+      { label:"Not sure",               action:function(){ choosePaint("Condition TBC at inspection"); } }
+    ]));
+  }
+
+  function choosePaint(paint){
+    lead.paint = paint; renderLead(); step = "timeline";
+    say("Thanks. And when were you hoping to get it done?", withHandoff([
+      { label:"This week",       action:function(){ chooseTimeline("This week"); } },
+      { label:"Next 2–3 weeks",  action:function(){ chooseTimeline("Next 2–3 weeks"); } },
+      { label:"Just researching",action:function(){ chooseTimeline("Researching"); } }
+    ]));
+  }
+
+  function chooseTimeline(t){
+    lead.timeline = t; renderLead(); step = "quote";
+    setStatus("Qualified");
+    var s = SERVICES[lead.serviceKey];
+    lead.budget = s.range + " (range)"; renderLead();
+    var prep = (lead.paint === "Light swirls" || lead.paint === "Scratches/chips")
+      ? "With " + esc(lead.paint.toLowerCase()) + ", the team would check at inspection whether a light correction is needed first — that&rsquo;s factored into where you land in the range."
+      : "With clean paint, prep is straightforward, which usually keeps you toward the lower end of the range.";
+    say([
+      "Here&rsquo;s the honest picture for <strong>" + s.label + "</strong> on your " + esc(lead.vehicle) + ":",
+      "<ul><li><strong>Price range:</strong> " + s.range + " (sample range — final quote confirmed after a free inspection, never a binding quote over chat)</li>" +
+      "<li><strong>Turnaround:</strong> " + s.turnaround + "</li>" +
+      "<li><strong>Warranty:</strong> " + s.warranty + "</li></ul>",
+      prep,
+      "Want me to book a <strong>free inspection</strong> so the team can confirm your exact price? Takes about 20 minutes."
+    ], withHandoff([
+      { label:"Book free inspection", action:askDay },
+      { label:"Ask about warranty",   action:function(){ faq("warranty", true); } },
+      { label:"Ceramic vs PPF?",      action:function(){ faq("compare", true); } }
+    ]));
+  }
+
+  function askDay(){
+    step = "day";
+    say("Which day suits you?", withHandoff([
+      { label:"Tomorrow",  action:function(){ chooseDay("Tomorrow"); } },
+      { label:"This Saturday", action:function(){ chooseDay("Saturday"); } },
+      { label:"This Sunday",   action:function(){ chooseDay("Sunday"); } },
+      { label:"Next week",     action:function(){ chooseDay("Next week"); } }
+    ]));
+  }
+  function chooseDay(day){
+    lead.day = day; renderLead(); step = "time";
+    say(day + " works. What time?", withHandoff([
+      { label:"10:00 AM", action:function(){ chooseTime("10:00 AM"); } },
+      { label:"12:30 PM", action:function(){ chooseTime("12:30 PM"); } },
+      { label:"4:00 PM",  action:function(){ chooseTime("4:00 PM"); } },
+      { label:"6:30 PM",  action:function(){ chooseTime("6:30 PM"); } }
+    ]));
+  }
+  function chooseTime(time){
+    lead.time = time; renderLead(); step = "contact";
+    say("Locked in as a request: <strong>" + esc(lead.day) + ", " + esc(time) + "</strong>. Last step — your name and WhatsApp number, so the team can confirm. (Demo only: nothing is sent or stored.)",
+      [HANDOFF]);
+    later(showContactForm, 900);
+  }
+
+  function showContactForm(){
+    var wrap = document.createElement("div");
+    wrap.className = "contact-form";
+    wrap.innerHTML =
+      '<form novalidate>' +
+      '<label for="cf-name">Your name</label>' +
+      '<input id="cf-name" type="text" placeholder="e.g. Ahmed" autocomplete="name" />' +
+      '<label for="cf-phone">WhatsApp number</label>' +
+      '<input id="cf-phone" type="tel" placeholder="e.g. +971 50 123 4567" autocomplete="tel" />' +
+      '<p class="form-error" role="alert"></p>' +
+      '<button class="btn btn-primary" type="submit">Request inspection</button>' +
+      '<p class="note">Demo form — your details stay on this page and are not sent anywhere.</p>' +
+      "</form>";
+    chatEl.appendChild(wrap); scrollChat();
+    var form = wrap.querySelector("form");
+    var nameIn = wrap.querySelector("#cf-name");
+    var phoneIn = wrap.querySelector("#cf-phone");
+    var err = wrap.querySelector(".form-error");
+    nameIn.focus({ preventScroll:true });
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = nameIn.value.trim();
+      var phone = phoneIn.value.trim();
+      var digits = phone.replace(/\D/g, "");
+      if (!name || digits.length < 7){
+        err.textContent = "Please add your name and a valid WhatsApp number (at least 7 digits).";
+        err.classList.add("show");
+        (!name ? nameIn : phoneIn).focus();
+        return;
+      }
+      lead.name = name; lead.contact = phone; renderLead();
+      wrap.remove();
+      addMsg("Request inspection — " + esc(name) + ", " + esc(phone), "out");
+      finishBooking();
+    });
+  }
+
+  function finishBooking(){
+    step = "done"; setStatus("Inspection requested");
+    addEvent("Inspection requested — owner notified");
+    notify("<strong>Owner notification (sample):</strong><p>" + esc(lead.name) + " · " +
+      esc(lead.vehicle) + " · " + esc(lead.service) + " · " + esc(lead.budget) +
+      " · inspection " + esc(lead.day) + " " + esc(lead.time) + " · WhatsApp " + esc(lead.contact) + "</p>");
+    say([
+      "Done, " + esc(lead.name) + " — your inspection request is with the team for <strong>" +
+        esc(lead.day) + " at " + esc(lead.time) + "</strong>. They&rsquo;ll confirm on WhatsApp shortly.",
+      "Here&rsquo;s the summary the studio owner just received:"
+    ], withHandoff([
+      { label:"Ask another question", action:function(){
+          say("Of course — ask me about price, warranty, turnaround or location, or tap below.",
+            withHandoff([{ label:"See all sample prices", action:function(){ faq("price", true); } }]));
+        } },
+      { label:"Start again", quiet:true, action:start }
+    ]));
+    later(function(){
+      addSummaryCard("Lead summary sent to owner",
+        "In the real setup this lands in the owner&rsquo;s WhatsApp/email/CRM instantly — even at 10pm.");
+    }, 1600);
+  }
+
+  function handoff(){
+    step = "handoff"; setStatus("Handed to team");
+    addEvent("Handed over to the studio team");
+    notify("<strong>Owner notification (sample):</strong><p>A customer asked to talk to the team. " +
+      "Summary so far: " + esc([lead.vehicle, lead.service, lead.budget].filter(Boolean).join(" · ") || "new enquiry") +
+      ". Full conversation attached.</p>");
+    say([
+      "Of course — I&rsquo;ve passed this to the team with a summary of our chat so you don&rsquo;t have to repeat yourself. They&rsquo;ll reply here during studio hours (sample: Mon–Sat, 9am–7pm).",
+      "Anything else I can answer meanwhile?"
+    ], [
+      { label:"See sample prices", action:function(){ faq("price", true); } },
+      { label:"Book free inspection", action:function(){
+          if (lead.serviceKey) askDay();
+          else { step = "vehicle"; say("Let&rsquo;s get you booked — what car is it for?",
+            withHandoff([
+              { label:"Tesla Model Y", action:function(){ chooseVehicle("Tesla Model Y"); } },
+              { label:"Nissan Patrol", action:function(){ chooseVehicle("Nissan Patrol"); } },
+              { label:"Porsche 911",   action:function(){ chooseVehicle("Porsche 911"); } }
+            ])); }
+        } },
+      { label:"Start again", quiet:true, action:start }
+    ]);
+    later(function(){
+      addSummaryCard("Summary handed to the team",
+        "The owner sees exactly where the conversation got to — no cold restart.");
+    }, 1600);
+  }
+
+  /* ---------- FAQ / keyword handling ---------- */
+  function faq(topic, keepChips){
+    var s = lead.serviceKey ? SERVICES[lead.serviceKey] : null;
+    var answer;
+    if (topic === "price"){
+      answer = s
+        ? "<strong>" + s.label + "</strong> runs <strong>" + s.range + "</strong> as a sample range. Final quote is confirmed after a free inspection — the assistant never gives a binding quote over chat."
+        : "Sample ranges at this studio:<ul>" +
+          Object.keys(SERVICES).map(function(k){
+            return "<li><strong>" + SERVICES[k].label + ":</strong> " + SERVICES[k].range + "</li>";
+          }).join("") + "</ul>Final quote is always confirmed after a free inspection.";
+    } else if (topic === "warranty"){
+      answer = s
+        ? "<strong>" + s.label + "</strong> carries a " + s.warranty + ". The team confirms exact terms for your car at inspection."
+        : "Sample warranties: PPF 10 years, ceramic coating 5 years, tint 5 years. Exact terms are confirmed for your car at inspection.";
+    } else if (topic === "turnaround"){
+      answer = s
+        ? "<strong>" + s.label + "</strong> typically takes <strong>" + s.turnaround + "</strong>, depending on paint condition and prep."
+        : "Sample turnaround: full-body PPF 3–5 days, front PPF 1–2 days, ceramic 2–3 days, tint same day.";
+    } else if (topic === "location"){
+      answer = "The sample studio is in <strong>Al Quoz, Dubai</strong> (sample location), open Mon–Sat 9am–7pm. Your studio&rsquo;s real address, hours and map link would go here.";
+    } else if (topic === "discount"){
+      answer = "I can&rsquo;t promise discounts over chat — the team confirms the best price after seeing the car. What I can do is book the free inspection so you get an exact number, not a guess.";
+    } else if (topic === "compare"){
+      answer = "<strong>PPF</strong> is a physical film — it&rsquo;s the one that stops stone chips and scratches. <strong>Ceramic coating</strong> is a liquid layer for gloss and easy washing, but it won&rsquo;t stop chips. Many owners do PPF on the front + ceramic over the rest. Want me to price one of them for your car?";
+    } else {
+      answer = "Good question — that&rsquo;s one for the team to confirm for your exact car. I can pass it over with a summary, or keep going here.";
+    }
+    say(answer, keepChips ? currentChips() : undefined);
+  }
+
+  /* Chips appropriate to the current step (used after FAQ answers). */
+  function currentChips(){
+    switch(step){
+      case "vehicle": return withHandoff([
+        { label:"Tesla Model Y", action:function(){ chooseVehicle("Tesla Model Y"); } },
+        { label:"Nissan Patrol", action:function(){ chooseVehicle("Nissan Patrol"); } },
+        { label:"Porsche 911",   action:function(){ chooseVehicle("Porsche 911"); } }
+      ]);
+      case "service": return withHandoff([
+        { label:"Full-body PPF",   action:function(){ chooseService("full"); } },
+        { label:"Front PPF",       action:function(){ chooseService("front"); } },
+        { label:"Ceramic coating", action:function(){ chooseService("ceramic"); } },
+        { label:"Window tint",     action:function(){ chooseService("tint"); } },
+        { label:"Not sure — advise me", action:adviseService }
+      ]);
+      case "advise": return withHandoff([
+        { label:"Stop stone chips & scratches", action:function(){ chooseService("full", true); } },
+        { label:"Gloss + easy washing",         action:function(){ chooseService("ceramic", true); } },
+        { label:"Heat & privacy",               action:function(){ chooseService("tint", true); } },
+        { label:"Protect the front only",       action:function(){ chooseService("front", true); } }
+      ]);
+      case "age": return withHandoff([
+        { label:"Brand new / just delivered", action:function(){ chooseAge("Brand new"); } },
+        { label:"Under a year old",           action:function(){ chooseAge("Under 1 year"); } },
+        { label:"1–3 years",                  action:function(){ chooseAge("1–3 years"); } },
+        { label:"3+ years",                   action:function(){ chooseAge("3+ years"); } }
+      ]);
+      case "paint": return withHandoff([
+        { label:"Paint looks clean",       action:function(){ choosePaint("Paint clean"); } },
+        { label:"Light swirls",            action:function(){ choosePaint("Light swirls"); } },
+        { label:"Scratches / stone chips", action:function(){ choosePaint("Scratches/chips"); } },
+        { label:"Not sure",                action:function(){ choosePaint("Condition TBC at inspection"); } }
+      ]);
+      case "timeline": return withHandoff([
+        { label:"This week",        action:function(){ chooseTimeline("This week"); } },
+        { label:"Next 2–3 weeks",   action:function(){ chooseTimeline("Next 2–3 weeks"); } },
+        { label:"Just researching", action:function(){ chooseTimeline("Researching"); } }
+      ]);
+      case "quote": return withHandoff([
+        { label:"Book free inspection", action:askDay }
+      ]);
+      case "day": return withHandoff([
+        { label:"Tomorrow", action:function(){ chooseDay("Tomorrow"); } },
+        { label:"This Saturday", action:function(){ chooseDay("Saturday"); } },
+        { label:"This Sunday", action:function(){ chooseDay("Sunday"); } }
+      ]);
+      case "time": return withHandoff([
+        { label:"10:00 AM", action:function(){ chooseTime("10:00 AM"); } },
+        { label:"12:30 PM", action:function(){ chooseTime("12:30 PM"); } },
+        { label:"4:00 PM",  action:function(){ chooseTime("4:00 PM"); } },
+        { label:"6:30 PM",  action:function(){ chooseTime("6:30 PM"); } }
+      ]);
+      default: return withHandoff([
+        { label:"See sample prices", action:function(){ faq("price", true); } },
+        { label:"Start again", quiet:true, action:start }
+      ]);
+    }
+  }
+
+  function handleFreeText(raw){
+    var text = raw.trim();
+    if (!text || busy) return;
+    addMsg(esc(text), "out");
+    inputEl.value = "";
+    var t = text.toLowerCase();
+
+    /* Handoff intent, anytime */
+    if (/\b(human|team|person|call me|talk to|speak to|owner|manager)\b/.test(t)){ handoff(); return; }
+    /* FAQ intents, anytime */
+    if (/(ceramic|coating).*(vs|versus|or|better|difference)|(ppf|film).*(vs|versus|or|better|difference)|difference between/.test(t)){ faq("compare", true); return; }
+    if (/\b(price|cost|how much|quote|charges?|aed)\b/.test(t) && step !== "vehicle"){ faq("price", true); return; }
+    if (/warrant|guarantee/.test(t)){ faq("warranty", true); return; }
+    if (/how long|turnaround|take|days|duration/.test(t) && step !== "timeline"){ faq("turnaround", true); return; }
+    if (/where|location|address|directions|open|hours/.test(t)){ faq("location", true); return; }
+    if (/discount|offer|deal|cheaper|best price/.test(t)){ faq("discount", true); return; }
+    if (/\b(book|inspection|appointment|visit)\b/.test(t) && lead.serviceKey && step !== "day" && step !== "time" && step !== "contact"){ askDay(); return; }
+
+    /* Step-specific parsing */
+    if (step === "vehicle"){
+      if (/\b(price|cost|how much)\b/.test(t)){ faq("price", true); return; }
+      chooseVehicle(text.replace(/\s+/g, " ").slice(0, 60));
+      return;
+    }
+    if (step === "service" || step === "advise"){
+      if (/full|whole|entire/.test(t) && /ppf|film|wrap/.test(t)) return chooseService("full");
+      if (/front|partial|half/.test(t)) return chooseService("front");
+      if (/ceramic|coating/.test(t)) return chooseService("ceramic");
+      if (/tint|window|shade/.test(t)) return chooseService("tint");
+      if (/ppf|film|protection/.test(t)) return chooseService("full");
+      if (/not sure|advise|recommend|help me choose/.test(t)) return adviseService();
+    }
+    if (step === "age"){
+      if (/new|just|delivered|showroom/.test(t)) return chooseAge("Brand new");
+      if (/\b(1|2|3)\b|year/.test(t)) return chooseAge("1–3 years");
+      if (/old|years|used/.test(t)) return chooseAge("3+ years");
+    }
+    if (step === "paint"){
+      if (/clean|perfect|fine|good/.test(t)) return choosePaint("Paint clean");
+      if (/swirl/.test(t)) return choosePaint("Light swirls");
+      if (/scratch|chip|dent|mark/.test(t)) return choosePaint("Scratches/chips");
+      if (/not sure|don'?t know/.test(t)) return choosePaint("Condition TBC at inspection");
+    }
+    if (step === "timeline"){
+      if (/week|soon|asap|urgent|now/.test(t)) return chooseTimeline("This week");
+      if (/research|looking|later|month/.test(t)) return chooseTimeline("Researching");
+    }
+    if (step === "day"){
+      if (/tomorrow/.test(t)) return chooseDay("Tomorrow");
+      if (/sat/.test(t)) return chooseDay("Saturday");
+      if (/sun/.test(t)) return chooseDay("Sunday");
+      if (/next week/.test(t)) return chooseDay("Next week");
+    }
+    if (step === "time"){
+      var m = t.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/);
+      if (m) return chooseTime(m[1] + ":" + (m[2] || "00") + (m[3] ? " " + m[3].toUpperCase() : ""));
+    }
+
+    /* Fallback — honest, keeps the flow moving */
+    say("I want to make sure I get that right — in this demo I handle prices, warranty, turnaround, location and inspection booking. Tap an option below, or ask for the team and I&rsquo;ll hand over with a summary.",
+      currentChips());
+  }
+
+  formEl.addEventListener("submit", function(e){
+    e.preventDefault();
+    handleFreeText(inputEl.value);
+  });
+  document.getElementById("restart").addEventListener("click", start);
+
+  start();
+})();
+</script>
+</body>
+</html>
